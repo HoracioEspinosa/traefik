@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkcert:*)",
+      "Bash(./init.sh)",
+      "Bash(docker logs:*)",
+      "Bash(docker-compose restart:*)",
+      "Bash(curl:*)",
+      "Bash(docker inspect:*)",
+      "Bash(docker ps:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker network inspect:*)",
+      "Bash(docker port:*)",
+      "Bash(docker-compose:*)",
+      "Bash(xargs docker inspect:*)",
+      "Bash(docker restart:*)",
+      "Bash(docker run:*)",
+      "Bash(docker rm:*)",
+      "Bash(nginx:alpine)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,12 @@
+# Certificados SSL
+certs/
+*.pem
+
+# Configuración dinámica generada
+dynamic/certificates.yml
+
+# ACME (Let's Encrypt)
+acme.json
+
+# Variables de entorno (opcional, descomenta si tiene datos sensibles)
+# .env

@@ -1,0 +1,15 @@
+http:
+  routers:
+    cloudfrog:
+      rule: "Host(`cloudfrog.test`) || HostRegexp(`{subdomain:[a-z0-9-]+}.cloudfrog.test`)"
+      entryPoints:
+        - websecure
+      service: cloudfrog
+      tls: {}
+
+  services:
+    cloudfrog:
+      loadBalancer:
+        servers:
+          - url: "https://go-api-nginx-1:443"
+        serversTransport: skip-verify-transport
