@@ -20,7 +20,8 @@
       "Bash(nginx:alpine)",
       "Bash(docker rmi:*)",
       "Bash(dig:*)",
-      "Bash(nslookup:*)"
+      "Bash(nslookup:*)",
+      "Bash(pkill:*)"
     ],
     "deny": [],
     "ask": []

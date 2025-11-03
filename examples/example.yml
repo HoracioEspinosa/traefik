@@ -1,0 +1,25 @@
+# Ejemplo de configuración manual de servicio para Traefik
+# Copia este archivo a dynamic/ y edita según tus necesidades
+#
+# Caso de uso: Servicio con backend HTTPS que no es detectado automáticamente
+# por Traefik (generalmente debido a problemas de healthcheck o bugs)
+
+http:
+  routers:
+    example:  # Nombre único del router
+      # Regla de enrutamiento: dominio principal + subdominios
+      rule: "Host(`example.test`) || HostRegexp(`{subdomain:[a-z0-9-]+}.example.test`)"
+      entryPoints:
+        - websecure  # Solo HTTPS (puerto 443)
+      service: example  # Referencia al servicio definido abajo
+      tls: {}  # Habilita TLS (certificados automáticos desde dynamic/certificates.yml)
+
+  services:
+    example:  # Nombre único del servicio
+      loadBalancer:
+        servers:
+          # URL del backend: usa el nombre del contenedor Docker
+          # IMPORTANTE: Debe coincidir con el nombre del contenedor, no con el servicio de compose
+          - url: "https://go-api-nginx-1:443"
+        # Transport que ignora la verificación de certificados SSL del backend
+        serversTransport: skip-verify-transport

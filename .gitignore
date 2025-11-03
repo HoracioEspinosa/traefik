@@ -4,6 +4,11 @@ certs/
 
 # Configuración dinámica generada
 dynamic/certificates.yml
+dynamic/*.yml
+!dynamic/transport.yml
+
+# Permitir ejemplos
+!examples/
 
 # ACME (Let's Encrypt)
 acme.json
