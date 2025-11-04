@@ -21,7 +21,8 @@
       "Bash(docker rmi:*)",
       "Bash(dig:*)",
       "Bash(nslookup:*)",
-      "Bash(pkill:*)"
+      "Bash(pkill:*)",
+      "Bash(chmod +x /Users/horacio/Projects/Traefik/init-wsl.sh)"
     ],
     "deny": [],
     "ask": []
