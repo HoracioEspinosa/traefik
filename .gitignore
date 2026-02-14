@@ -14,4 +14,7 @@ dynamic/*.yml
 acme.json
 
 # Variables de entorno (opcional, descomenta si tiene datos sensibles)
-# .env
+.env
+.claudex/*
+.claude/*
+.cursor
